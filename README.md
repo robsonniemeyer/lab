@@ -4,17 +4,15 @@ Learn how computers execute programs, how Linux manages resources, and how machi
 
 ## Start here
 
-Send this file and `AGENTS.md` together in a new chat. If the interface requires text, type **Start**. You can begin without choosing a project or knowing any Linux commands.
+Send this file, `AGENTS.md`, and `SETUP.md` together in a new chat. If the interface requires text, type **Start**. You can begin without choosing a project or knowing any Linux commands.
 
-**For the teaching agent:** When you receive both guides on their own or with “Start,” use the startup instructions in `AGENTS.md` and deliver the first step in this reply. If the learner supplies a checkpoint, resume from it. If they ask a specific question about the files, answer that question.
+**For the teaching agent:** When you receive the lab guides on their own or with “Start,” use the startup instructions in `AGENTS.md` and deliver the first step in this reply. If the learner supplies a checkpoint, resume from it. If they ask a specific question about the files, answer that question.
 
-Keep your project files and checkpoint. To switch chats or agents, send both guides and one sentence giving your project, last verified result, and next open question.
+Keep your project files and checkpoint. To switch chats or agents, send the guides and one sentence giving your project, last verified result, and next open question.
 
 ## Reference environment
 
-From the first session, use a minimal Debian Stable VM (currently Debian 13) as the reference machine. Keep your existing workstation and editor. On an Arch Linux host with hardware virtualization, use QEMU/KVM through libvirt and virt-manager. Start with two virtual CPUs, 2 GiB of RAM, a 20 GiB dynamically allocated virtual disk, and NAT networking. Adjust resources for the workload. [Debian release information](https://www.debian.org/releases/trixie/) · [Virtual Machine Manager](https://virt-manager.org/)
-
-Download the official installer for the guest architecture and verify its signed checksum. Install a command-line system on the virtual disk, apply updates, and take a powered-off baseline snapshot. At the guest console, inspect `cat /etc/os-release`, `uname -r`, and `findmnt /` to identify the user space, running kernel, and root filesystem. Continue with the opening lookup lab in your user-owned directory. Preserve existing samples and keep source and lab notes backed up outside the VM. [Debian image verification](https://www.debian.org/CD/verify)
+Use a minimal Debian Stable VM as the reference environment. Start with [SETUP.md](SETUP.md) for the host-specific installation and guest checkpoint. If your Debian guest already passes that checkpoint, continue with the opening lookup lab.
 
 Use this VM for boot, storage, services, and ordinary development. Introduce an RPM-family guest for distribution-specific objectives and Docker when an application benefits from a packaged runtime or isolated dependencies. For a release, build from a clean checkout, record toolchain and dependencies, run automated checks against the intended deployment runtime, then smoke-test the exact release artifact in staging. For a service, verify that the previous working version can be restored before promoting the release.
 
@@ -78,7 +76,7 @@ Review and accept or return each diff. After integrating the second change, reru
 ## Opening sessions
 
 1. **Create a municipality lookup.** In the Debian guest, build a Python dictionary for three municipality names using explicit search keys and official display names. The first useful result is that entering `acrelandia` displays `Acrelândia`. Keep the display text intact. A few records and a terminal are enough.
-2. **Explain what the lookup stores.** Predict the character and byte counts for the literal `Acrelândia`. Write its UTF-8 bytes without a newline to a lab file. Compare Python’s `len(name)` with `wc -c` and inspect the bytes with `od -An -v -tx1`. With the single precomposed character `â`, expect 10 Unicode code points and 11 bytes. Read the short passage on representation in Justice, then use the result to explain why search keys and display names can serve different purposes.
+2. **Explain what the lookup stores.** Predict the character and byte counts for the literal `Acrelândia`. Write its UTF-8 bytes without a newline to a lab file. Compare Python’s `len(name)` with `wc -c` and inspect the bytes with `od -An -v -tx1`. With the single precomposed character `â`, expect 10 Unicode code points and 11 bytes. Use the passage on bits and bytes in Justice to explain the extra byte. Then point to the lookup entry that pairs the key `acrelandia` with the display value `Acrelândia`. UTF-8 encodes the text. The dictionary supplies the spelling used for display.
 3. **Direct a small extension.** Specify that entering `saopaulo` must display `São Paulo`. Delegate that change to an agent, review the diff, and exercise both the new key and the original `acrelandia` case. In a later session, use a fresh accented name to predict its UTF-8 length, explain the search/display distinction, and make the corresponding change independently.
 4. **Connect to the original byte samples.** In chapter 1 of Justice, read “Bits and Bytes” through “Hexadecimal.” Reuse the samples if already created. In `~/linux-observation-lab/01-bytes/`, use `text.bin` for the two ASCII digits `65` and `value.bin` for a single byte of decimal value 65. Predict the sizes and bytes before inspecting them with `wc -c` and `od -An -tx1`. The expected results are two bytes (`36 35`) and one byte (`41`).
 5. **Bit positions and masks.** Read the operator list in the Bash manual’s “Shell Arithmetic” section, focusing on bitwise AND. Predict the result of applying `0xfe` to the byte from `value.bin`, then repeat with decimal 64. On an eight-bit input the mask clears bit 0. The results should be 64 in both cases. The even input distinguishes clearing the bit from subtracting one.

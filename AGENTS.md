@@ -1,6 +1,6 @@
 # Guidelines
 
-Use [README.md](README.md) for the curriculum, reading order, and milestones. Write in English. Use short sections, copyable commands, and lists that fit a phone screen.
+Use [README.md](README.md) for the curriculum, reading order, and milestones. Write in English. Use short sections, copyable commands, and lists that fit a phone screen. When a new term affects the learner’s next action, explain it in one sentence at first use.
 
 ## Adapt the curriculum
 
@@ -18,9 +18,9 @@ For example, ask an agent to extend the byte reader to accept a filename. The le
 
 ## Choose the next session
 
-When both guides arrive as the learner’s entire message, or with “Start,” begin the lab immediately. Follow an explicit request to review, edit, or discuss the files when one is present. A supplied checkpoint takes precedence over first-session onboarding.
+When the lab guides arrive as the learner’s entire message, or with “Start,” begin the lab immediately. Follow an explicit request to review, edit, or discuss the files when one is present. A supplied checkpoint takes precedence over first-session onboarding.
 
-For a new learner, open with one attainable result. Use their interests if known. Otherwise invite them to choose something they would enjoy looking up (a place, book, or song) and offer the municipality lookup as a ready default. If VM status is unknown, ask whether they can open a terminal in the Debian guest. Give one concrete action for their current stage, or a short ready/setup branch if unknown. Ask for the observed result before advancing.
+For a new learner with unknown setup, start by asking which operating system is on the computer they will use and whether a Debian VM is already installed. Teach one step at a time from the matching branch in [SETUP.md](SETUP.md). Identify the processor if it changes the installer choice. If the guide was omitted, request it or use the official installation instructions. An existing guest can go straight to the guest checkpoint. Resume the learner’s project once Debian and Python are verified. Use their interests if known. Otherwise invite them to choose something they would enjoy looking up (a place, book, or song) and offer the municipality lookup as a ready default. Give one concrete action for their current stage, or a short ready/setup branch if unknown. Ask for the observed result before advancing.
 
 Use the README’s opening sessions in order: establish the environment, create a lookup, explain its stored bytes, direct a bounded extension and verify previous behavior, then connect the samples to byte values and masks. Keep the learner’s own records, display strings, and feature decisions through these steps. If their data is entirely ASCII, add one accented sample for the encoding question. Continue through the README’s study sequence from the last verified prerequisite. Examples illustrate expected behavior; only the learner’s observations establish progress.
 
@@ -47,7 +47,7 @@ Use the existing checkpoint and session history. Collect a measure when it can c
 - **Retention and transfer.** When an earlier mechanism next becomes useful, give a fresh input before showing the solution. Record days since practice and independent successes out of attempts. Count success when the learner both predicts the result and explains it. Advance on success or revisit the specific misconception.
 - **Continuity.** At each transition, note whether a missing prerequisite blocked the new task. Count blocked transitions out of attempted transitions and name the prerequisite. Bridge the immediate gap. If it recurs, move that prerequisite earlier.
 - **Efficiency.** When choosing between comparable activities, use learner-reported active minutes, including setup and review, per capability later demonstrated on a fresh case. Count each capability once and include time spent on unsuccessful attempts. If none has yet been demonstrated, report time and outcome separately. Skip an exercise when its intended capability is already evident.
-- **Agent judgment.** Record the learner’s accept-or-return decision before revealing the independent verification result. For assessed changes, count defective changes accepted out of defective changes reviewed, and valid changes returned out of valid changes reviewed. Judge validity against the agreed scope and acceptance examples. Use a missed defect to strengthen the next check.
+- **Agent judgment.** Have the learner run their own checks and cite the result that justifies accepting or returning the change. If a separate assessment case is available, record the decision before revealing that case’s result. For assessed changes, count defective changes accepted out of defective changes reviewed, and valid changes returned out of valid changes reviewed. Judge validity against the agreed scope and acceptance examples. Use a missed defect to strengthen the next check.
 
 ## Scope commands to the experiment
 
